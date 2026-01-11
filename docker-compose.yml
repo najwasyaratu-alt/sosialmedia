@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  mongo_sosmed:
+    image: mongo
+    container_name: kontainer_sosmed_baru
+    ports:
+      - "27025:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin_user
+      MONGO_INITDB_ROOT_PASSWORD: admin-password
+    volumes:
+      - data_sosmed_baru:/data/db
+
+  express_sosmed:
+    image: mongo-express
+    container_name: express_sosmed_baru
+    ports:
+      - "9010:8081"
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin_user
+      ME_CONFIG_MONGODB_ADMINPASSWORD: admin-password
+      ME_CONFIG_MONGODB_URL: mongodb://admin_user:admin-password@mongo_sosmed:27017/
+
+volumes:
+  data_sosmed_baru:
